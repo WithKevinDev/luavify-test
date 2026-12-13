@@ -1,0 +1,39 @@
+# Luavify per-script loader template
+name = "luavify-protector"
+main = "index.js"
+compatibility_date = "2024-03-01"
+
+[[kv_namespaces]]
+binding = "LUAVIFY_SCRIPTS"
+id = "692d8253743943768d25758c272fcee4"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "luavify-db"
+database_id = "a058c051-60d8-4f3b-8ea3-8e3897d61716"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+# Set these as Worker secrets in Cloudflare. Never commit secret values:
+# DISCORD_CLIENT_SECRET
+# DISCORD_BOT_TOKEN
+# BOT_SECRET
+# AUTH_SECRET
+# SIGNING_SECRET
+
+[vars]
+DISCORD_CLIENT_ID = "1565360391280787547"
+DISCORD_REDIRECT_URI = "https://luavify.dpdns.org/auth/callback"
+SITE_URL = "https://luavify.dpdns.org"
+LUAVIFY_BOT_SERVICE_URL = "https://luavify-bot.onrender.com"
+
+[[durable_objects.bindings]]
+name = "NONCE_GUARD"
+class_name = "NonceGuard"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["NonceGuard"]
